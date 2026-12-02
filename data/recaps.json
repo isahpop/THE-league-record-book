@@ -152,6 +152,20 @@
         "Top individual starter: Dak Prescott scored 47.15 points for Coy."
       ],
       "source": "data/season-2026.json"
+    },
+    {
+      "season": 2026,
+      "week": 12,
+      "publishedAt": "2026-12-02",
+      "title": "JT tops Week 12 with 179.30 points",
+      "paragraphs": [
+        "Week 12's top score belonged to JT at 179.30 points. Across all 10 teams, the scoring average was 132.57 points.",
+        "Closest finish: Jazz beat JB 166.00–161.05, a gap of 4.95 points.",
+        "Biggest victory: Lance over Isaiah 136.90–77.15, a margin of 59.75 points.",
+        "Toughest high-scoring loss: JB put up 161.05 points and still lost.",
+        "Top individual starter: Jahmyr Gibbs scored 52.20 points for JT."
+      ],
+      "source": "data/season-2026.json"
     }
   ]
 }
