@@ -166,6 +166,20 @@
         "Top individual starter: Jahmyr Gibbs scored 52.20 points for JT."
       ],
       "source": "data/season-2026.json"
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "publishedAt": "2026-12-08",
+      "title": "Golly tops Week 13 with 137.85 points",
+      "paragraphs": [
+        "Week 13's top score belonged to Golly at 137.85 points. Across all 10 teams, the scoring average was 115.82 points.",
+        "Closest finish: Lance beat Coy 120.55–112.85, a gap of 7.70 points.",
+        "Biggest victory: JB over Zach 136.00–91.00, a margin of 45.00 points.",
+        "Toughest high-scoring loss: JT put up 114.10 points and still lost.",
+        "Top individual starter: Justin Jefferson scored 45.90 points for JB."
+      ],
+      "source": "data/season-2026.json"
     }
   ]
 }
