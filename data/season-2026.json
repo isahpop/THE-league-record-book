@@ -1,81 +1,81 @@
 {
   "season": 2026,
-  "completedWeek": 12,
+  "completedWeek": 13,
   "updatedAt": "2026-12-08",
   "summary": {
-    "avg": 131.21,
-    "top": "Mike · 149.83 PPG"
+    "avg": 130.03,
+    "top": "Mike · 148.24 PPG"
   },
   "currentStandings": [
     {
       "id": 4,
       "manager": "Zach",
       "name": "Here Comes McBride",
-      "wl": "10–2",
-      "pf": 1773.45
+      "wl": "10–3",
+      "pf": 1864.45
     },
     {
       "id": 8,
       "manager": "Mike",
       "name": "Grittying N Grinding ",
-      "wl": "8–4",
-      "pf": 1798.0
-    },
-    {
-      "id": 1,
-      "manager": "Coy",
-      "name": "Love Wins in Ohio",
-      "wl": "7–5",
-      "pf": 1524.5
+      "wl": "9–4",
+      "pf": 1927.1
     },
     {
       "id": 5,
       "manager": "JB",
       "name": "Davante N' Josh",
-      "wl": "7–5",
-      "pf": 1591.3
+      "wl": "8–5",
+      "pf": 1727.3
+    },
+    {
+      "id": 1,
+      "manager": "Coy",
+      "name": "Love Wins in Ohio",
+      "wl": "7–6",
+      "pf": 1637.35
     },
     {
       "id": 9,
       "manager": "JT",
       "name": "JT's Finest Team",
-      "wl": "6–6",
-      "pf": 1613.85
-    },
-    {
-      "id": 7,
-      "manager": "Austin",
-      "name": "Hill Hurt Me We miss #10",
-      "wl": "5–7",
-      "pf": 1535.7
-    },
-    {
-      "id": 6,
-      "manager": "Isaiah",
-      "name": "Nacua Matata",
-      "wl": "5–7",
-      "pf": 1499.0
+      "wl": "6–7",
+      "pf": 1727.95
     },
     {
       "id": 3,
       "manager": "Lance",
       "name": "Team Phillips",
-      "wl": "5–7",
-      "pf": 1376.9
+      "wl": "6–7",
+      "pf": 1497.45
+    },
+    {
+      "id": 7,
+      "manager": "Austin",
+      "name": "Hill Hurt Me We miss #10",
+      "wl": "6–7",
+      "pf": 1653.05
+    },
+    {
+      "id": 6,
+      "manager": "Isaiah",
+      "name": "Nacua Matata",
+      "wl": "5–8",
+      "pf": 1595.3
     },
     {
       "id": 10,
       "manager": "Jazz",
       "name": "Benchwarmers",
-      "wl": "4–8",
-      "pf": 1577.65
+      "wl": "4–9",
+      "pf": 1680.75
     },
     {
       "id": 2,
       "manager": "Golly",
       "name": "Waddling Bowers II",
-      "wl": "3–9",
-      "pf": 1455.3
+      "wl": "4–9",
+      "pf": 1593.15
     }
   ],
   "matchups": [
@@ -6963,54 +6963,629 @@
           28.2
         ]
       }
-    }
-  ],
-  "upcomingWeek": 13,
-  "upcomingMatchups": [
+    },
     {
+      "week": 13,
       "a": {
         "id": 1,
-        "team": "Love Wins in Ohio"
+        "team": "Love Wins in Ohio",
+        "score": 112.85,
+        "starters": [
+          [
+            "WR",
+            "Amon-Ra St. Brown",
+            12.1
+          ],
+          [
+            "RB",
+            "Saquon Barkley",
+            24.8
+          ],
+          [
+            "WR",
+            "Malik Nabers",
+            4.7
+          ],
+          [
+            "FLEX",
+            "DJ Moore",
+            7.5
+          ],
+          [
+            "QB",
+            "Dak Prescott",
+            14.75
+          ],
+          [
+            "TE",
+            "George Kittle",
+            14.8
+          ],
+          [
+            "RB",
+            "Jordan Mason",
+            11.5
+          ],
+          [
+            "K",
+            "Will Reichard",
+            13.7
+          ],
+          [
+            "D/ST",
+            "Vikings D/ST",
+            9.0
+          ]
+        ],
+        "bench": [
+          "Jordan Love",
+          36.2
+        ]
       },
       "b": {
         "id": 3,
-        "team": "Team Phillips"
+        "team": "Team Phillips",
+        "score": 120.55,
+        "starters": [
+          [
+            "FLEX",
+            "Ladd McConkey",
+            17.2
+          ],
+          [
+            "WR",
+            "Jakobi Meyers",
+            17.3
+          ],
+          [
+            "WR",
+            "Drake London",
+            22.8
+          ],
+          [
+            "TE",
+            "T.J. Hockenson",
+            10.8
+          ],
+          [
+            "K",
+            "Cameron Dicker",
+            15.5
+          ],
+          [
+            "RB",
+            "Dylan Sampson",
+            10.1
+          ],
+          [
+            "D/ST",
+            "49ers D/ST",
+            8.0
+          ],
+          [
+            "QB",
+            "Sam Darnold",
+            7.65
+          ],
+          [
+            "RB",
+            "Devin Singletary",
+            11.2
+          ]
+        ],
+        "bench": [
+          "Bryce Young",
+          26.75
+        ]
       }
     },
+    {
+      "week": 13,
+      "a": {
+        "id": 9,
+        "team": "JT's Finest Team",
+        "score": 114.1,
+        "starters": [
+          [
+            "RB",
+            "Jahmyr Gibbs",
+            23.5
+          ],
+          [
+            "FLEX",
+            "Nico Collins",
+            4.5
+          ],
+          [
+            "WR",
+            "DeVonta Smith",
+            16.0
+          ],
+          [
+            "QB",
+            "Jayden Daniels",
+            0.4
+          ],
+          [
+            "TE",
+            "Kyle Pitts Sr.",
+            7.4
+          ],
+          [
+            "RB",
+            "Rhamondre Stevenson",
+            15.6
+          ],
+          [
+            "WR",
+            "Matthew Golden",
+            25.6
+          ],
+          [
+            "D/ST",
+            "Steelers D/ST",
+            10.0
+          ],
+          [
+            "K",
+            "Drew Stevens",
+            11.1
+          ]
+        ],
+        "bench": [
+          "Devaughn Vele",
+          12.0
+        ]
+      },
+      "b": {
+        "id": 2,
+        "team": "Waddling Bowers II",
+        "score": 137.85,
+        "starters": [
+          [
+            "WR",
+            "Ja'Marr Chase",
+            29.2
+          ],
+          [
+            "QB",
+            "Josh Allen",
+            30.85
+          ],
+          [
+            "FLEX",
+            "Jaylen Waddle",
+            10.6
+          ],
+          [
+            "WR",
+            "Carnell Tate",
+            33.7
+          ],
+          [
+            "RB",
+            "Jadarian Price",
+            0.0
+          ],
+          [
+            "RB",
+            "Rico Dowdle",
+            0.3
+          ],
+          [
+            "D/ST",
+            "Broncos D/ST",
+            12.0
+          ],
+          [
+            "K",
+            "Chris Boswell",
+            7.1
+          ],
+          [
+            "TE",
+            "Dalton Kincaid",
+            14.1
+          ]
+        ],
+        "bench": [
+          "Blake Corum",
+          13.0
+        ]
+      }
+    },
+    {
+      "week": 13,
+      "a": {
+        "id": 7,
+        "team": "Hill Hurt Me We miss #10",
+        "score": 117.35,
+        "starters": [
+          [
+            "RB",
+            "James Cook III",
+            14.3
+          ],
+          [
+            "WR",
+            "George Pickens",
+            5.3
+          ],
+          [
+            "TE",
+            "Harold Fannin Jr.",
+            11.1
+          ],
+          [
+            "FLEX",
+            "Jaylen Warren",
+            11.7
+          ],
+          [
+            "QB",
+            "Patrick Mahomes",
+            16.35
+          ],
+          [
+            "RB",
+            "Chuba Hubbard",
+            13.2
+          ],
+          [
+            "D/ST",
+            "Lions D/ST",
+            12.0
+          ],
+          [
+            "K",
+            "Justin Tucker",
+            10.5
+          ],
+          [
+            "WR",
+            "Keenan Allen",
+            22.9
+          ]
+        ],
+        "bench": [
+          "Tyler Allgeier",
+          21.8
+        ]
+      },
+      "b": {
+        "id": 6,
+        "team": "Nacua Matata",
+        "score": 96.3,
+        "starters": [
+          [
+            "FLEX",
+            "Chase Brown",
+            10.3
+          ],
+          [
+            "RB",
+            "Omarion Hampton",
+            4.9
+          ],
+          [
+            "QB",
+            "Joe Burrow",
+            13.3
+          ],
+          [
+            "RB",
+            "Jonah Coleman",
+            16.3
+          ],
+          [
+            "K",
+            "Tyler Bass",
+            7.9
+          ],
+          [
+            "TE",
+            "Chig Okonkwo",
+            3.2
+          ],
+          [
+            "D/ST",
+            "Buccaneers D/ST",
+            13.0
+          ],
+          [
+            "WR",
+            "Khalil Shakir",
+            23.0
+          ],
+          [
+            "WR",
+            "Malachi Fields",
+            4.4
+          ]
+        ],
+        "bench": [
+          "Caleb Williams",
+          31.5
+        ]
+      }
+    },
+    {
+      "week": 13,
+      "a": {
+        "id": 10,
+        "team": "Benchwarmers",
+        "score": 103.1,
+        "starters": [
+          [
+            "WR",
+            "Tetairoa McMillan",
+            22.4
+          ],
+          [
+            "RB",
+            "Bucky Irving",
+            20.8
+          ],
+          [
+            "FLEX",
+            "Jameson Williams",
+            3.4
+          ],
+          [
+            "WR",
+            "Christian Watson",
+            23.3
+          ],
+          [
+            "TE",
+            "Tucker Kraft",
+            3.7
+          ],
+          [
+            "RB",
+            "Ollie Gordon II",
+            5.6
+          ],
+          [
+            "QB",
+            "C.J. Stroud",
+            16.2
+          ],
+          [
+            "K",
+            "Ka'imi Fairbairn",
+            3.7
+          ],
+          [
+            "D/ST",
+            "Bengals D/ST",
+            4.0
+          ]
+        ],
+        "bench": [
+          "Jalen Coker",
+          2.0
+        ]
+      },
+      "b": {
+        "id": 8,
+        "team": "Grittying N Grinding ",
+        "score": 129.1,
+        "starters": [
+          [
+            "RB",
+            "Bijan Robinson",
+            15.2
+          ],
+          [
+            "RB",
+            "Kenneth Walker III",
+            19.0
+          ],
+          [
+            "WR",
+            "Chris Olave",
+            1.9
+          ],
+          [
+            "WR",
+            "Mike Evans",
+            9.4
+          ],
+          [
+            "TE",
+            "Travis Kelce",
+            6.4
+          ],
+          [
+            "QB",
+            "Brock Purdy",
+            40.4
+          ],
+          [
+            "FLEX",
+            "Zach Charbonnet",
+            26.5
+          ],
+          [
+            "K",
+            "Cam Little",
+            2.3
+          ],
+          [
+            "D/ST",
+            "Eagles D/ST",
+            8.0
+          ]
+        ],
+        "bench": [
+          "Trevor Lawrence",
+          12.05
+        ]
+      }
+    },
+    {
+      "week": 13,
+      "a": {
+        "id": 5,
+        "team": "Davante N' Josh",
+        "score": 136.0,
+        "starters": [
+          [
+            "WR",
+            "Justin Jefferson",
+            45.9
+          ],
+          [
+            "RB",
+            "Christian McCaffrey",
+            24.8
+          ],
+          [
+            "RB",
+            "Javonte Williams",
+            7.6
+          ],
+          [
+            "WR",
+            "Stefon Diggs",
+            6.0
+          ],
+          [
+            "K",
+            "Brandon Aubrey",
+            3.9
+          ],
+          [
+            "TE",
+            "Isaiah Likely",
+            18.7
+          ],
+          [
+            "QB",
+            "Jared Goff",
+            19.9
+          ],
+          [
+            "FLEX",
+            "Chris Rodriguez Jr.",
+            3.2
+          ],
+          [
+            "D/ST",
+            "Bills D/ST",
+            6.0
+          ]
+        ],
+        "bench": [
+          "Kirk Cousins",
+          32.5
+        ]
+      },
+      "b": {
+        "id": 4,
+        "team": "Here Comes McBride",
+        "score": 91.0,
+        "starters": [
+          [
+            "WR",
+            "Jaxon Smith-Njigba",
+            5.2
+          ],
+          [
+            "WR",
+            "CeeDee Lamb",
+            23.9
+          ],
+          [
+            "TE",
+            "Trey McBride",
+            13.4
+          ],
+          [
+            "FLEX",
+            "Josh Jacobs",
+            10.7
+          ],
+          [
+            "RB",
+            "D'Andre Swift",
+            3.5
+          ],
+          [
+            "RB",
+            "Tony Pollard",
+            11.7
+          ],
+          [
+            "QB",
+            "Matthew Stafford",
+            13.5
+          ],
+          [
+            "D/ST",
+            "Jaguars D/ST",
+            2.0
+          ],
+          [
+            "K",
+            "Jake Bates",
+            7.1
+          ]
+        ],
+        "bench": [
+          "Rome Odunze",
+          31.9
+        ]
+      }
+    }
+  ],
+  "upcomingWeek": 14,
+  "upcomingMatchups": [
     {
       "a": {
         "id": 9,
         "team": "JT's Finest Team"
       },
       "b": {
-        "id": 2,
-        "team": "Waddling Bowers II"
+        "id": 1,
+        "team": "Love Wins in Ohio"
       }
     },
     {
       "a": {
+        "id": 3,
+        "team": "Team Phillips"
+      },
+      "b": {
         "id": 7,
         "team": "Hill Hurt Me We miss #10"
-      },
-      "b": {
-        "id": 6,
-        "team": "Nacua Matata"
       }
     },
     {
       "a": {
+        "id": 2,
+        "team": "Waddling Bowers II"
+      },
+      "b": {
         "id": 10,
         "team": "Benchwarmers"
-      },
-      "b": {
-        "id": 8,
-        "team": "Grittying N Grinding "
       }
     },
     {
       "a": {
+        "id": 6,
+        "team": "Nacua Matata"
+      },
+      "b": {
         "id": 5,
         "team": "Davante N' Josh"
+      }
+    },
+    {
+      "a": {
+        "id": 8,
+        "team": "Grittying N Grinding "
       },
       "b": {
         "id": 4,
