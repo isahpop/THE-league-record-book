@@ -16,7 +16,7 @@ test('single responsive navigation has only the four primary destinations', () =
 });
 test('responsive polish loads last and preserves reduced-motion and keyboard styles', () => {
   const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"\s*\/>/g)].map(match => match[1]);
-  assert.deepEqual(sheets.slice(-2), ['assets/polish.css?v=1','assets/classic.css?v=classic-1']);
+  assert.deepEqual(sheets.slice(-2), ['assets/polish.css?v=1','assets/classic.css?v=classic-2']);
   assert.match(polish, /@media \(max-width: 390px\)/);
   assert.match(polish, /prefers-reduced-motion: reduce/);
   assert.match(polish, /\.mobile-nav button:focus-visible/);
@@ -27,4 +27,17 @@ test('responsive polish loads last and preserves reduced-motion and keyboard sty
     assert.ok(depth >= 0, 'Unexpected closing CSS brace');
   }
   assert.equal(depth, 0, 'Unbalanced CSS rules');
+});
+test('page context and stat keys are collapsed next to their headings', () => {
+  const sections = ['home','records','managers','seasons','matchups','huddle'];
+  for (const id of sections) {
+    const start = html.indexOf('id="'+id+'"');
+    const end = html.indexOf('<section class="view',start);
+    const view=html.slice(start,end<0?undefined:end);
+    assert.match(view, /class="info-title"/);
+    assert.match(view, /<details class="info-disclosure"><summary aria-label="About /);
+  }
+  assert.match(html, /<details class="info-disclosure">[^]*?id="standingsNote"[^]*?id="mediaFreshness"[^]*?<\/details>/);
+  assert.doesNotMatch(html, /<details[^>]*class="info-disclosure"[^>]*\bopen(?:\s|>)/);
+  assert.doesNotMatch(html, /class="classic-notice"/);
 });

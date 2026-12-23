@@ -118,3 +118,19 @@ test('media homepage displays the last published week and a dated archive notice
  const a=await app('',data);assert.equal(a.node('mediaFreshness').hidden,false);
  assert.match(a.node('mediaFreshness').textContent,/2020-01-02/);
 });
+test('record definitions and manager profile methodology remain accessible on demand', async()=>{
+ const a=await app();
+ a.api.renderRecords('Luck & Schedule');
+ assert.match(a.node('recordContextInfo').textContent,/All-play compares/);
+ assert.equal(a.node('recordContextInfo').hidden,false);
+ assert.doesNotMatch(a.node('recordContent').innerHTML,/All-play compares every team/);
+ a.api.renderRecords('Draft');
+ assert.match(a.node('recordContextInfo').textContent,/draft-day projected finish/);
+ a.api.renderRecords('Team');
+ assert.equal(a.node('recordContextInfo').hidden,true);
+ a.api.openManager(1);
+ assert.match(a.node('teamDrawer').innerHTML, /<details class="info-disclosure">[^]*?League average = 100[^]*?<\/details>/);
+ assert.match(a.node('teamDrawer').innerHTML, /<details class="info-disclosure">[^]*?Consolation games are excluded[^]*?<\/details>/);
+ a.api.renderSeason(2025);
+ assert.match(a.node('seasonPanel').innerHTML, /<details class="info-disclosure">[^]*?Draft bust:[^]*?<\/details>/);
+});

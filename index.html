@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/huddle.css?v=1" />
 <link rel="stylesheet" href="assets/design.css?v=1" />
 <link rel="stylesheet" href="assets/polish.css?v=1" />
-<link rel="stylesheet" href="assets/classic.css?v=classic-1" />
+<link rel="stylesheet" href="assets/classic.css?v=classic-2" />
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
@@ -22,10 +22,9 @@
 <main class="shell">
 <section class="view active" id="home">
   <header class="classic-page-heading">
-    <div><p class="classic-kicker">REGULAR SEASON</p><h1 id="homeStandingsTitle">2026 Standings</h1></div>
+    <div><p class="classic-kicker">REGULAR SEASON</p><div class="info-title"><h1 id="homeStandingsTitle">2026 Standings</h1><details class="info-disclosure"><summary aria-label="About 2026 Standings" title="About 2026 Standings"><span aria-hidden="true">i</span></summary><div class="info-content"><p id="standingsNote">PF = points scored; PA = points against. All-play compares each team against every other team's score each week.</p><p id="mediaFreshness" hidden role="status"></p></div></details></div></div>
     <div class="home-status" aria-live="polite"><strong>Loading season data…</strong><span></span></div>
   </header>
-  <p id="mediaFreshness" class="classic-notice" hidden role="status"></p>
   <section class="classic-table-section" aria-labelledby="homeStandingsTitle">
     <div class="classic-table-wrap" tabindex="0" aria-label="League standings, scroll horizontally if needed">
       <table class="classic-standings" aria-label="League standings">
@@ -34,22 +33,21 @@
         <tbody id="standings2026"><tr><td colspan="6">Loading standings…</td></tr></tbody>
       </table>
     </div>
-    <p class="classic-table-note" id="standingsNote">PF = points scored; PA = points against. All-play compares each team against every other team's score each week.</p>
   </section>
   <section class="classic-weekly" aria-labelledby="weeklyHeading">
-    <div class="classic-section-heading"><h2 id="weeklyHeading">The Weekly Column</h2><button id="copyWeekly" class="classic-text-button" type="button">Copy write-up</button></div>
+    <div class="classic-section-heading"><div class="info-title"><h2 id="weeklyHeading">The Weekly Column</h2><details class="info-disclosure"><summary aria-label="About The Weekly Column" title="About The Weekly Column"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Recaps and previews use the latest verified league snapshot. Playoff implications are not official seeding unless a bracket is confirmed.</p></div></details></div><button id="copyWeekly" class="classic-text-button" type="button">Copy write-up</button></div>
     <div id="homeColumn"><p class="classic-muted">Loading weekly coverage…</p></div>
   </section>
 </section>
 
 <section class="view" id="huddle">
-  <a href="#home" class="classic-back">← Home</a><header class="hd-hero"><p class="eyebrow">THE LEAGUE / STORIES &amp; ANALYSIS</p><h1>The Huddle</h1><p>Weekly storylines, schedule analysis, head-to-head rivalries and shareable stats.</p></header>
+  <a href="#home" class="classic-back">← Home</a><header class="hd-hero"><p class="eyebrow">THE LEAGUE / STORIES &amp; ANALYSIS</p><div class="info-title"><h1>The Huddle</h1><details class="info-disclosure"><summary aria-label="About The Huddle" title="About The Huddle"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Weekly storylines, schedule analysis, head-to-head rivalries and shareable stats.</p></div></details></div></header>
   <div id="huddleContent"><p class="hd-empty">Opening the league archive…</p></div>
 </section>
 
 <section class="view" id="matchups">
   <a class="classic-back" href="#home">← Home</a>
-  <div class="page-head" ><div><p class="eyebrow">2026 season</p><h1>Matchups</h1><p>Select a week to explore scores, lineups and matchup analysis.</p></div></div>
+  <div class="page-head" ><div><p class="eyebrow">2026 season</p><div class="info-title"><h1>Matchups</h1><details class="info-disclosure"><summary aria-label="About Matchups" title="About Matchups"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Select a week to explore scores, lineups and matchup analysis.</p></div></details></div></div></div>
   <div class="week-tabs" id="weekTabs"></div>
   <section id="matchupWeekPreview" aria-label="Published matchup preview"><div class="wp-pending"><strong>Loading published ESPN schedule…</strong></div></section>
   <div class="week-recap" id="weekRecap"></div>
@@ -57,18 +55,18 @@
 </section>
 
 <section class="view" id="records">
-  <div class="page-head"><div><h1>League History &amp; Records</h1><p>Champions, milestones and archived records since 2022.</p></div></div>
-  <section class="classic-history-section" aria-labelledby="championsTitle"><h2 id="championsTitle">League Champions</h2><div id="champions"></div></section>
-  <section class="classic-history-section" aria-labelledby="recordTitle"><h2 id="recordTitle">Record Book</h2><p class="classic-muted">Preserved 2022–25 leaderboards. Current-season scores are available in the standings and weekly matchups.</p><div class="filter-row" id="recordFilters"></div><div id="recordContent"></div></section>
+  <div class="page-head"><div><div class="info-title"><h1>League History &amp; Records</h1><details class="info-disclosure"><summary aria-label="About League History &amp; Records" title="About League History &amp; Records"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Champions, milestones and archived records since 2022.</p></div></details></div></div></div>
+  <section class="classic-history-section" aria-labelledby="championsTitle"><div class="info-title"><h2 id="championsTitle">League Champions</h2><details class="info-disclosure"><summary aria-label="About League Champions" title="About League Champions"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Completed championship-bracket finals. Select a season to see its playoff bracket.</p></div></details></div><div id="champions"></div></section>
+  <section class="classic-history-section" aria-labelledby="recordTitle"><div class="info-title"><h2 id="recordTitle">Record Book</h2><details class="info-disclosure"><summary aria-label="About Record Book" title="About Record Book"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Preserved 2022–25 leaderboards. Current-season scores are available in the standings and weekly matchups.</p><p id="recordContextInfo" hidden></p></div></details></div><div class="filter-row" id="recordFilters"></div><div id="recordContent"></div></section>
 </section>
 
 <section class="view" id="managers">
-  <div class="page-head"><div><h1>Managers</h1><p>Career records, championship runs and head-to-head history.</p></div></div>
+  <div class="page-head"><div><div class="info-title"><h1>Managers</h1><details class="info-disclosure"><summary aria-label="About Managers" title="About Managers"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Career records, championship runs and head-to-head history. PPG = points per game; historical career W–L and PPG cover the 2022–25 regular seasons. Select a manager for their full profile.</p></div></details></div></div></div>
   <label class="sr-only" for="teamSearch">Search managers or team names</label><input class="search" id="teamSearch" type="search" placeholder="Search manager or team name…" /><div class="manager-grid" id="managerGrid"></div>
 </section>
 
 <section class="view" id="seasons">
-  <div class="page-head"><div><h1>Seasons</h1><p>Standings, playoff brackets, awards and weekly reports.</p></div></div>
+  <div class="page-head"><div><div class="info-title"><h1>Seasons</h1><details class="info-disclosure"><summary aria-label="About Seasons" title="About Seasons"><span aria-hidden="true">i</span></summary><div class="info-content"><p>Standings, playoff brackets, awards and weekly reports. PF = points for; PPG = points per game. Current-season results reflect the last published snapshot.</p></div></details></div></div></div>
   <div class="season-tabs" id="seasonTabs"></div><article class="panel" id="seasonPanel"></article>
 </section>
 </main>
@@ -78,7 +76,7 @@
 <script src="assets/stats.js" defer></script>
 <script src="assets/classic.js?v=classic-1" defer></script>
 <script src="assets/huddle.js?v=1" defer></script>
-<script src="assets/huddle-ui.js?v=classic-1" defer></script>
-<script src="assets/app.js?v=classic-1" defer></script>
-<script src="assets/preview.js?v=media-1" defer></script>
+<script src="assets/huddle-ui.js?v=classic-2" defer></script>
+<script src="assets/app.js?v=classic-2" defer></script>
+<script src="assets/preview.js?v=classic-2" defer></script>
 </body></html>
