@@ -61,12 +61,12 @@ test('HTML output safely escapes manager names', () => {
 
 test('Integrated homepage references existing scripts/styles and avoids stale Week 3 copy', () => {
   const file = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  for (const asset of ['assets/stats.js', 'assets/app.js', 'assets/pulse.js', 'assets/styles.css', 'assets/pulse.css']) {
+  for (const asset of ['assets/stats.js', 'assets/app.js', 'assets/classic.js', 'assets/styles.css', 'assets/classic.css']) {
     const references = [...file.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1].split('?')[0]);
     assert.ok(references.includes(asset), `Missing ${asset} reference`);
     assert.ok(fs.existsSync(path.join(__dirname, '..', asset)), `Missing ${asset} file`);
   }
-  assert.ok(file.includes('id="leaguePulse"'));
+  assert.ok(!file.includes('id="leaguePulse"')); // Optional analytics are no longer a homepage module.
   assert.ok(!file.includes('Updated through 2026 Week 3'));
   assert.ok(!file.includes('Through W3'));
 });

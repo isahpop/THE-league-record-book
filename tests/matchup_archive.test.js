@@ -49,11 +49,11 @@ test('Every rivalry matchup has a unique canonical archive entry',()=>{
   assert.ok(archive.some(g=>g.year===2022&&g.phase==='playoffs'));
 });
 
-test('Matchups UI has This Week and past written reports',()=>{
+test('Matchups UI labels the published schedule and contains past written reports',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
  const code=fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8');
  assert.match(html,/id="matchupWeekPreview"/);
- assert.match(code,/This Week · W/);
+ assert.match(code,/Published schedule · W/);
  assert.match(code,/recapHTML\(written,false\)/);
  assert.match(code,/data-archive-index/);
 });

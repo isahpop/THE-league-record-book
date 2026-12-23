@@ -59,15 +59,12 @@ test('incomplete, duplicate and inconsistent ESPN snapshots do not create mislea
   }
 });
 
-test('homepage offers official-standings table and visible weekly trajectory controls', () => {
+test('home prioritizes the official standings and omits the optional chart from the core layout', () => {
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const css=fs.readFileSync(path.join(__dirname,'../assets/home.css'),'utf8');
-  const app=fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8');
+  const css=fs.readFileSync(path.join(__dirname,'../assets/classic.css'),'utf8');
   assert.match(html,/id="standings2026"/);
-  assert.match(html,/id="standingsTrend"/);
-  assert.match(html,/assets\/standings-chart\.js\?v=dashboard-20261024-1/);
-  assert.match(app,/LeagueStandingTrend\.mount\(seasonData\)/);
-  assert.match(css,/\.st-scroll/);
-  assert.match(css,/\.st-legend/);
-  assert.match(css,/\.home-dashboard-grid/);
+  assert.doesNotMatch(html,/id="standingsTrend"/);
+  assert.doesNotMatch(html,/assets\/standings-chart\.js/);
+  assert.match(html,/id="homeColumn"/);
+  assert.match(css,/\.classic-standings/);
 });

@@ -13,6 +13,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[c]);
+  const infoTitle = (tag,title,body) => `<div class="info-title"><${tag}>${esc(title)}</${tag}><details class="info-disclosure"><summary aria-label="About ${esc(title)}" title="About ${esc(title)}"><span aria-hidden="true">i</span></summary><div class="info-content">${body}</div></details></div>`;
   const fmt = value => Number(value).toFixed(2);
 
   function previewWindow(now = new Date()) {
@@ -87,15 +88,13 @@
       </article>`;
     }).join('');
     return `<div class="wp-panel"><div class="wp-heading">
-      <div><p class="eyebrow">The Thursday scouting report</p>
-        <h2>Week ${preview.week} · Matchup Preview</h2>
-        <p>Five ESPN-confirmed pairings, ranked using results through Week ${preview.completed}.</p></div>
-      <span class="wp-badge">Published Thursday · Central Time</span></div>
+      <div><p class="eyebrow">Published matchup preview</p>
+        ${infoTitle('h2','Week '+preview.week+' · Matchup Preview',`<p>Five ESPN-confirmed pairings from the published snapshot, ranked using results through Week ${preview.completed}.</p><p>Source: ESPN upcoming schedule and completed league results. Historical head-to-head includes recorded regular-season and playoff games. No projected scores or win probabilities are implied. PPG = points per game.</p>`)}</div>
+      <span class="wp-badge">Snapshot · ${esc(preview.updatedAt)}</span></div>
       <div class="wp-feature"><span>Matchup to watch · highest combined standings rank</span>
         <strong>${esc(preview.spotlight.a.manager)} vs ${esc(preview.spotlight.b.manager)}</strong>
         <p>#${preview.spotlight.a.rank} vs #${preview.spotlight.b.rank} · ${fmt(preview.spotlight.a.ppg)} and ${fmt(preview.spotlight.b.ppg)} season PPG</p></div>
       <div class="wp-grid">${cards}</div>
-      <p class="wp-disclaimer">Source: ESPN upcoming schedule and completed league results. Historical head-to-head includes recorded regular-season and playoff games. No projected scores or win probabilities are implied. Preview statistics are through Week ${preview.completed}.</p>
     </div>`;
   }
 
@@ -117,7 +116,7 @@
       nodes.forEach(node=>{node.innerHTML = renderPreview(report);if(node===home)node.hidden = false;});
     } catch (err) {
       console.warn('Upcoming matchups not ready:',err);
-      nodes.forEach(node=>{node.innerHTML = '<div class="wp-pending"><strong>Week preview coming soon</strong><p>The next slate is awaiting complete ESPN matchup data. We’ll publish it when the schedule is confirmed.</p></div>';if(node===home)node.hidden = false;});
+      nodes.forEach(node=>{node.innerHTML = `<div class="wp-pending">${infoTitle('h3','Matchup Preview unavailable','<p>The published snapshot does not contain a complete confirmed schedule for the next week.</p>')}</div>`;if(node===home)node.hidden = false;});
     }
   }
   return {previewWindow,calculatePreview,renderPreview,mount};
