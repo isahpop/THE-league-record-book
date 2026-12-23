@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#14232b" />
-<title>THE League — Record Book</title>
-<meta name="description" content="THE League fantasy football standings, records, managers and season history." />
+<meta name="theme-color" content="#111c23" />
+<title>THE League — Fantasy Football Media</title>
+<meta name="description" content="THE League: scores, stories, rivalries and the complete fantasy football record book." />
 <link rel="stylesheet" href="assets/styles.css" />
 <link rel="stylesheet" href="assets/pulse.css" />
 <link rel="stylesheet" href="assets/preview.css" />
@@ -13,32 +13,46 @@
 <link rel="stylesheet" href="assets/design.css?v=1" />
 <link rel="stylesheet" href="assets/polish.css?v=1" />
 <link rel="stylesheet" href="assets/home.css?v=dashboard-20261024-1" />
+<link rel="stylesheet" href="assets/media.css?v=media-1" />
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
-  <div class="brand"><div class="brand-mark">TL</div><div><div class="brand-title">THE LEAGUE</div><div class="brand-subtitle">Fantasy football. Forever recorded.</div></div></div>
+  <div class="brand"><div class="brand-mark">TL</div><div><div class="brand-title">THE LEAGUE</div><div class="brand-subtitle">FANTASY FOOTBALL MEDIA</div></div></div>
   <nav class="desktop-nav" aria-label="Primary"><button class="nav-btn active" data-view="home">Home</button><button class="nav-btn" data-view="huddle">The Huddle</button><button class="nav-btn" data-view="matchups">Matchups</button><button class="nav-btn" data-view="records">Records</button><button class="nav-btn" data-view="managers">Managers</button><button class="nav-btn" data-view="seasons">Seasons</button></nav>
   <div class="update-badge">Loading latest results…</div><button class="share-btn" id="shareBtn">Share</button>
 </div></header>
 <main class="shell">
 <section class="view active" id="home">
-  <header class="home-masthead">
-    <div class="home-masthead-copy">
-      <p class="eyebrow">THE LEAGUE <span aria-hidden="true">/</span> 2026 SEASON</p>
-      <h1>League HQ<span>.</span></h1>
-      <p>Scores, standings and all the reasons the group chat is talking.</p>
-    </div>
+  <header class="media-page-heading">
+    <div><p class="media-overline" id="mediaEdition">THE LEAGUE / 2026</p><h1>League HQ</h1></div>
     <div class="home-status" aria-live="polite"><strong>Loading season data…</strong><span>Waiting for published results</span></div>
   </header>
+  <p id="mediaFreshness" class="media-freshness" hidden role="status"></p>
+
+  <section class="media-scores" aria-labelledby="homeResultsTitle">
+    <div class="media-rail-head">
+      <div><span id="homeResultsEyebrow" class="media-overline">LATEST ROUND</span><h2 id="homeResultsTitle">Scores</h2></div>
+      <a href="#matchups" class="home-more-link">All matchups <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="homeLatestGames" class="home-game-list" aria-label="Latest published final scores"><p class="home-pending">Loading the latest games…</p></div>
+  </section>
+
+  <section class="media-lead-grid" aria-label="Latest league coverage">
+    <article id="mediaLead" class="media-lead" aria-labelledby="mediaLeadTitle"><p class="home-pending">Loading the latest report…</p><h2 id="mediaLeadTitle">Weekly report</h2></article>
+    <aside class="media-notes" aria-labelledby="mediaNotesTitle">
+      <div class="media-rail-head"><h2 id="mediaNotesTitle">Around the league</h2><a class="home-more-link" href="#huddle">The Huddle →</a></div>
+      <div id="mediaNotes" class="media-notes-list"><p class="home-pending">Loading weekly storylines…</p></div>
+    </aside>
+  </section>
 
   <div class="home-ticker" id="homeTicker" aria-label="Season at a glance">
     <div class="home-ticker-cell"><span>League snapshot</span><strong>Loading results…</strong></div>
   </div>
 
-  <div class="home-dashboard-grid">
+  <div class="media-analysis-grid">
     <article class="panel home-standings" aria-labelledby="homeStandingsTitle">
       <div class="home-section-head">
-        <div><p class="eyebrow">THE RACE</p><h2 id="homeStandingsTitle">2026 Standings</h2></div>
+        <div><h2 id="homeStandingsTitle">Standings</h2><p>Official league rank</p></div>
         <span class="pill">Latest results</span>
       </div>
       <div class="table-wrap compact-table">
@@ -49,19 +63,12 @@
       </div>
       <button type="button" class="home-standings-toggle" id="standingsToggle" aria-expanded="false" aria-controls="standings2026">Show all 10 teams <span aria-hidden="true">↓</span></button>
     </article>
-
-    <section class="home-scoreboard" aria-labelledby="homeResultsTitle">
-      <div class="home-section-head">
-        <div><p class="eyebrow" id="homeResultsEyebrow">LATEST ROUND</p><h2 id="homeResultsTitle">Final scores</h2></div>
-        <a href="#matchups" class="home-more-link">All matchups <span aria-hidden="true">↗</span></a>
-      </div>
-      <div id="homeLatestGames" class="home-game-list"><p class="home-pending">Loading the latest games…</p></div>
-    </section>
+    <section id="huddleTeaser" aria-label="The Huddle"></section>
   </div>
 
   <section class="home-chart-panel" aria-labelledby="standingTrendHeading">
     <div class="home-section-head">
-      <div><p class="eyebrow">THE STANDINGS RACE</p><h2 id="standingTrendHeading">Who’s climbing. Who’s falling.</h2><p>Track every manager’s position as the season unfolds.</p></div>
+      <div><h2 id="standingTrendHeading">Standings trend</h2><p>Rank by week across the published season.</p></div>
       <span class="home-chart-season">2026 · WEEK BY WEEK</span>
     </div>
     <div id="standingsTrend" class="st-root"><p class="home-pending">Reconstructing weekly standings…</p></div>
@@ -70,9 +77,8 @@
   <section id="weekPreview" hidden aria-label="Upcoming fantasy matchups"></section>
 
   <div class="home-editorial-grid">
-    <section id="huddleTeaser" aria-label="The Huddle"></section>
     <details class="home-recap">
-      <summary><span><span class="home-feature-kicker">FROM THE PRESS BOX</span><strong>The weekly report</strong><small>The results, the storylines, the receipts.</small></span><span class="home-recap-action" aria-hidden="true">Read report ↗</span></summary>
+      <summary><span><strong>Read the full weekly report</strong><small>Archived editorial and matchup breakdown.</small></span><span class="home-recap-action" aria-hidden="true">Read report ↗</span></summary>
       <div id="homeColumn"></div>
     </details>
   </div>
@@ -101,12 +107,12 @@
 </section>
 
 <section class="view" id="huddle">
-  <header class="hd-hero"><p class="eyebrow">THE League / The stories behind the scores</p><h1>The Huddle.</h1><p>For the grudges, the glory, and the group chat that never sleeps. Your league has history. Put it on the record.</p><div class="hd-hero-strip"><span>01 / Weekly receipts</span><span>02 / Schedule Court</span><span>03 / Rivalry room</span></div></header>
+  <header class="hd-hero"><p class="eyebrow">THE LEAGUE / STORIES &amp; ANALYSIS</p><h1>The Huddle</h1><p>Weekly storylines, schedule analysis, head-to-head rivalries and shareable stats.</p></header>
   <div id="huddleContent"><p class="hd-empty">Opening the league archive…</p></div>
 </section>
 
 <section class="view" id="matchups">
-  <div class="page-head" data-index="01"><div><p class="eyebrow">2026 weekly results</p><h1>Matchups</h1><p>Pick a week, then tap any matchup for the full scoring breakdown, MVP, bench regret and positional battle.</p></div></div>
+  <div class="page-head" ><div><p class="eyebrow">2026 season</p><h1>Matchups</h1><p>Select a week to explore scores, lineups and matchup analysis.</p></div></div>
   <div class="week-tabs" id="weekTabs"></div>
   <section id="matchupWeekPreview" aria-label="This week's matchup scouting report"><div class="wp-pending"><strong>Loading this week's ESPN schedule…</strong></div></section>
   <div class="week-recap" id="weekRecap"></div>
@@ -114,28 +120,28 @@
 </section>
 
 <section class="view" id="records">
-  <div class="page-head" data-index="02"><div><p class="eyebrow">The receipts</p><h1>Record Book</h1><p>Preserved 2022–25 leaderboards. These records do not yet include 2026 results; current-season statistics are in Home and Matchups.</p></div></div>
+  <div class="page-head" ><div><p class="eyebrow">The receipts</p><h1>Record Book</h1><p>Preserved 2022–25 leaderboards. These records do not yet include 2026 results; current-season statistics are in Home and Matchups.</p></div></div>
   <div class="filter-row" id="recordFilters"></div><div id="recordContent"></div>
 </section>
 
 <section class="view" id="managers">
-  <div class="page-head" data-index="03"><div><p class="eyebrow">10 managers · one history</p><h1>Managers</h1><p>Meet the competition. Explore the careers, championship runs, and rivalries behind every name.</p></div></div>
+  <div class="page-head" ><div><p class="eyebrow">League directory</p><h1>Managers</h1><p>Career records, championship runs and head-to-head history.</p></div></div>
   <label class="sr-only" for="teamSearch">Search managers or team names</label><input class="search" id="teamSearch" type="search" placeholder="Search manager or team name…" /><div class="manager-grid" id="managerGrid"></div>
 </section>
 
 <section class="view" id="seasons">
-  <div class="page-head" data-index="04"><div><p class="eyebrow">Year by year</p><h1>Seasons</h1><p>Every season has a story. Revisit the standings, playoff runs, and moments that made it.</p></div></div>
+  <div class="page-head" ><div><p class="eyebrow">Year by year</p><h1>Seasons</h1><p>Standings, playoff brackets, awards and weekly reports.</p></div></div>
   <div class="season-tabs" id="seasonTabs"></div><article class="panel" id="seasonPanel"></article>
 </section>
 </main>
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="teamDrawer" aria-hidden="true"></aside><div class="matchup-backdrop" id="matchupBackdrop"></div><section class="matchup-modal" id="matchupModal" aria-hidden="true"></section><div class="toast" id="toast">Link copied</div>
 <nav class="mobile-nav" aria-label="Mobile navigation"><button class="active" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></button><button data-view="huddle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L3 21l1.8-5.8a8.5 8.5 0 1 1 16.2-3.7Z"/></svg><span>Huddle</span></button><button data-view="matchups"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4 20 20M20 4 4 20"/><path d="M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6"/></svg><span>Matchups</span></button><button data-view="records"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 3h10v8a5 5 0 0 1-10 0V3Z"/><path d="M7 5H4v3a4 4 0 0 0 3 4M17 5h3v3a4 4 0 0 1-3 4"/></svg><span>Records</span></button><button data-view="managers"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5"/></svg><span>Managers</span></button><button data-view="seasons"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg><span>Seasons</span></button></nav>
-<footer><div>THE League Record Book</div><div>2022–present · Loading latest results…</div></footer>
+<footer><div>THE League Media · Record Book</div><div>2022–present · Loading latest results…</div></footer>
 <script src="assets/stats.js" defer></script>
 <script src="assets/pulse.js" defer></script>
 <script src="assets/huddle.js?v=1" defer></script>
 <script src="assets/huddle-ui.js?v=1" defer></script>
 <script src="assets/standings-chart.js?v=dashboard-20261024-1" defer></script>
-<script src="assets/app.js?v=dashboard-20261024-1" defer></script>
-<script src="assets/preview.js?v=launch-2" defer></script>
+<script src="assets/app.js?v=media-1" defer></script>
+<script src="assets/preview.js?v=media-1" defer></script>
 </body></html>

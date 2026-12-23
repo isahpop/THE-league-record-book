@@ -51,13 +51,13 @@ function bestFinish(t){return t.titles?'Champion':t.finals?'Runner-up':'No final
 function managerTeamHTML(manager,team){return `<div class="name-main">${escapeHTML(manager)}</div><div class="name-sub">${escapeHTML(team)}</div>`}
 // URL state uses permanent IDs and game identity, never mutable team names.
 let routeReady=false, applyingRoute=false;
-let selectedView='home', selectedWeek='upcoming', selectedYear=seasonData.season;
+let selectedView='home', selectedWeek=seasonData.completedWeek, selectedYear=seasonData.season;
 let selectedManager=null, selectedRival=null, selectedGame=null;
 let huddleUI=null, selectedHuddleWeek=seasonData.completedWeek, selectedHuddleFocus='all';
 function writeRoute(replace=false){
  if(!routeReady||applyingRoute)return;
  const params=new URLSearchParams();
- if(selectedView==='matchups'&&selectedWeek!=='upcoming')params.set('week',selectedWeek);
+ if(selectedView==='matchups'&&selectedWeek!==seasonData.completedWeek)params.set('week',selectedWeek);
  if(selectedView==='seasons')params.set('year',selectedYear);
  if(selectedView==='huddle'){params.set('week',selectedHuddleWeek);if(selectedHuddleFocus!=='all')params.set('focus',selectedHuddleFocus);}
  if(selectedManager!==null)params.set('manager',selectedManager);
@@ -74,7 +74,7 @@ function setView(id){
  selectedView=id;
  if(id==='huddle'&&!applyingRoute)huddleUI?.render(selectedHuddleWeek,selectedHuddleFocus);
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+ document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false');});
  window.scrollTo({top:0,behavior:'smooth'});writeRoute();
 }
 function applyRoute(){
@@ -83,7 +83,7 @@ function applyRoute(){
  try{
   setView(view);
   const week=Number(params.get('week'));
-  renderMatchups(matchups.some(m=>m.week===week)?week:'upcoming');
+  renderMatchups(params.get('week')==='upcoming'?'upcoming':matchups.some(m=>m.week===week)?week:seasonData.completedWeek);
   if(selectedView==='huddle'){
    selectedHuddleWeek=matchups.some(m=>m.week===week)?week:seasonData.completedWeek;
    selectedHuddleFocus=params.has('focus')&&teams.some(t=>String(t.id)===params.get('focus'))?params.get('focus'):'all';
@@ -114,10 +114,17 @@ function renderHome(){
   console.warn('Standings chart unavailable:',error);
   document.getElementById('standingsTrend').innerHTML='<p class="home-pending">Standings trend is temporarily unavailable. Reload to try again.</p>';
  }
- document.querySelector('.update-badge').textContent=`Updated through ${seasonData.season} Week ${seasonData.completedWeek}`;
+ document.querySelector('.update-badge').textContent=`Published through W${seasonData.completedWeek}`;
  document.querySelector('.home-status strong').textContent=`${seasonData.season} Week ${seasonData.completedWeek} complete`;
- document.querySelector('.home-status span').textContent=`Results updated: ${seasonData.updatedAt}`;
- document.querySelector('footer div:last-child').textContent=`2022–present · Updated through ${seasonData.season} Week ${seasonData.completedWeek}`;
+ document.querySelector('.home-status span').textContent=`Published ${seasonData.updatedAt}`;
+ document.querySelector('footer div:last-child').textContent=`2022–present · Published through W${seasonData.completedWeek}`;
+ document.getElementById('mediaEdition').textContent=`THE LEAGUE / ${seasonData.season} · WEEK ${seasonData.completedWeek}`;
+ const updated=Date.parse(seasonData.updatedAt);
+ const stale=Number.isFinite(updated)&&Date.now()-updated>8*86400000&&seasonData.completedWeek<18;
+ const freshness=document.getElementById('mediaFreshness');
+ const playoffCoverage=seasonData.completedWeek===14&&!seasonData.upcomingMatchups?.length;
+ freshness.hidden=!stale&&!playoffCoverage;
+ freshness.textContent=playoffCoverage?`Regular-season results through Week ${seasonData.completedWeek} · Playoff results are not included in this snapshot.`:`Snapshot through Week ${seasonData.completedWeek} · last published ${seasonData.updatedAt}. Newer results have not synced yet.`;
  document.querySelector('#home article.panel .pill').textContent=`Through W${seasonData.completedWeek}`;
  document.getElementById('standings2026').innerHTML=currentStandings.map((t,i)=>`<tr><td class="rank">${i+1}</td><td>${managerTeamHTML(t.manager,t.name)}</td><td><b>${escapeHTML(t.wl)}</b></td><td>${money(t.pf)}</td></tr>`).join('');
  // Dashboard metrics come only from the verified published ESPN snapshot.
@@ -137,10 +144,10 @@ function renderHome(){
  document.getElementById('homeLatestGames').innerHTML=latestGames.length
    ?latestGames.map(g=>{
      const aWins=Number(g.a.score)>Number(g.b.score),bWins=Number(g.b.score)>Number(g.a.score);
-     return `<a class="home-game" href="#matchups?week=${latestWeek}" aria-label="Week ${latestWeek}: ${escapeHTML(managerForId(g.a.id))} ${cleanScore(g.a.score)} versus ${escapeHTML(managerForId(g.b.id))} ${cleanScore(g.b.score)}. View full matchup results.">
-       <span class="home-game-team ${aWins?'is-winner':''}"><span class="home-game-name">${escapeHTML(managerForId(g.a.id))}</span><strong>${cleanScore(g.a.score)}</strong></span>
-       <span class="home-game-team ${bWins?'is-winner':''}"><span class="home-game-name">${escapeHTML(managerForId(g.b.id))}</span><strong>${cleanScore(g.b.score)}</strong></span>
-     </a>`;
+     const side=(t,win)=>`<span class="home-game-team ${win?'is-winner':''}"><span class="media-avatar media-color-${Number(t.id)%10}" aria-hidden="true">${escapeHTML(managerForId(t.id).slice(0,2).toUpperCase())}</span><span class="home-game-name">${escapeHTML(managerForId(t.id))}</span><strong>${cleanScore(t.score)}</strong></span>`;
+     const archived=gameArchive.find(x=>x.year===seasonData.season&&x.week===latestWeek&&x.a.id===g.a.id&&x.b.id===g.b.id);
+     const href=`#matchups?week=${latestWeek}${archived?'&game='+encodeURIComponent(gameKey(archived)):''}`;
+     return `<a class="home-game" href="${escapeHTML(href)}" aria-label="Week ${latestWeek}: ${escapeHTML(managerForId(g.a.id))} ${cleanScore(g.a.score)} versus ${escapeHTML(managerForId(g.b.id))} ${cleanScore(g.b.score)}. View matchup."><span class="media-game-meta">FINAL <span aria-hidden="true">↗</span></span>${side(g.a,aWins)}${side(g.b,bWins)}</a>`;
    }).join('')
    :'<p class="home-pending">Completed games will appear after ESPN confirms the week.</p>';
  const standingsPanel=document.querySelector('.home-standings');
@@ -201,10 +208,10 @@ function renderWeekRecap(week){
   const written=(recapData.recaps||[]).find(x=>x.season===seasonData.season&&x.week===week);
   document.getElementById('weekRecap').innerHTML=`<div class="week-recap-head"><div><p class="eyebrow">Week ${escapeHTML(week)} at a glance</p><h2>Weekly results</h2></div><span>Five quick stories from the week</span></div><div class="week-recap-grid">${cards.map(([x,cls])=>`<div class="week-recap-card ${cls}"><div class="recap-label">${escapeHTML(x.label)}</div><div class="recap-value">${escapeHTML(x.value)}</div><div class="recap-title">${escapeHTML(x.title)}</div><div class="recap-meta">${escapeHTML(x.meta)}</div></div>`).join('')}</div><div class="matchup-written-report">${written?recapHTML(written,false):'<div class="panel"><strong>Written recap pending</strong><p class="history">The week is final, but its report has not been published yet.</p></div>'}</div>`;
 }
-function renderMatchups(week='upcoming'){
+function renderMatchups(week=seasonData.completedWeek){
   selectedWeek=week;writeRoute();
   const weeks=[...new Set(matchups.map(m=>m.week))].sort((a,b)=>b-a);
-  document.getElementById('weekTabs').innerHTML=`<button class="week-btn ${week==='upcoming'?'active':''}" data-this-week="true">This Week · W${seasonData.completedWeek+1}</button>`+weeks.map(w=>`<button class="week-btn ${w===week?'active':''}" data-week="${escapeHTML(w)}">Week ${escapeHTML(w)}</button>`).join('');
+  document.getElementById('weekTabs').innerHTML=`<button class="week-btn ${week==='upcoming'?'active':''}" data-this-week="true">Published schedule · W${seasonData.completedWeek+1}</button>`+weeks.map(w=>`<button class="week-btn ${w===week?'active':''}" data-week="${escapeHTML(w)}">Week ${escapeHTML(w)}</button>`).join('');
   document.querySelector('[data-this-week]').onclick=()=>renderMatchups('upcoming');
   document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>renderMatchups(+b.dataset.week));
   const upcoming=week==='upcoming';
@@ -391,7 +398,7 @@ function openRivalry(id,opponent){
 }
 function positionProfileHTML(t){return `<div class="profile-section"><h3>Position profile</h3><p class="history">2022–25 starter production · League average = 100. Scale: 40–160 (zoomed for readability). The middle line is 100, our league average; the actual index is unchanged. Blue is above average; red is below.</p><div class="position-list">${Object.entries(t.pos).map(([p,v])=>{const index=v/baselines[p]*100,bar=LeagueStats.positionBar(index);return `<div class="position-row"><div class="position-label">${escapeHTML(p)}</div><div class="position-track" role="img" aria-label="${escapeHTML(p)}: ${index.toFixed(1)}, league average 100"><div class="position-baseline"></div><div class="position-deviation ${bar.below?'below':''}" style="left:${bar.left}%;width:${bar.width}%"></div></div><div class="position-val">${index.toFixed(1)}</div></div>`;}).join('')}</div><div class="position-scale"><span>40</span><span>100 · League average</span><span>160</span></div></div>`;}
 function playoffHTML(year){
- if(year===2026)return `<div class="playoff-section"><h3>Playoff bracket</h3><div class="playoff-pending">Playoffs have not started yet.</div></div>`;
+ if(year===2026)return `<div class="playoff-section"><h3>Playoff bracket</h3><div class="playoff-pending">No verified 2026 playoff bracket has been published yet.</div></div>`;
  const p=playoffs[year];if(!p)return '';
  const first=LeagueStats.orderedFirstRound(p),final=p.final[0],winner=final.a[0]===final.winner?final.a:final.b;
  const path=(x,y,toY)=>`<path d="M ${x} ${y} H ${x+20} V ${toY} H ${x+40}"/>`;
@@ -404,7 +411,31 @@ function awardsHTML(year){
 }
 function recapHTML(recap,showMatchupLink=true){return `<article class="league-column"><div class="panel-head"><div><p class="eyebrow">The weekly report · ${escapeHTML(recap.season)} Week ${escapeHTML(recap.week)}</p><h2>${escapeHTML(recap.title)}</h2><p class="history">${escapeHTML(recap.publishedAt)} · THE League</p></div><span class="pill">Week ${escapeHTML(recap.week)} recap</span></div>${recap.paragraphs.map(p=>`<p>${escapeHTML(p)}</p>`).join('')}${showMatchupLink?`<button class="text-link" data-recap-matchups="${escapeHTML(recap.week)}">See the matchup receipts →</button>`:''}</article>`;}
 function bindRecaps(){document.querySelectorAll('[data-recap-matchups]').forEach(b=>b.onclick=()=>{renderMatchups(+b.dataset.recapMatchups);setView('matchups')});}
-function renderRecaps(){const latest=[...(recapData.recaps||[])].sort((a,b)=>b.season-a.season||b.week-a.week)[0];document.getElementById('homeColumn').innerHTML=latest?recapHTML(latest):'<div class="panel"><h2>The weekly report</h2><p class="history">The first recap is on its way.</p></div>';bindRecaps();}
+function renderRecaps(){
+ const latest=[...(recapData.recaps||[])].filter(r=>r.season===seasonData.season&&r.week<=seasonData.completedWeek&&matchups.some(g=>g.week===r.week)).sort((a,b)=>b.season-a.season||b.week-a.week)[0];
+ document.getElementById('homeColumn').innerHTML=latest?recapHTML(latest):'<div class="panel"><h2>The weekly report</h2><p class="history">A written report has not been published yet.</p></div>';
+ const week=Number(seasonData.completedWeek),games=matchups.filter(g=>g.week===week);
+ const leader=document.getElementById('mediaLead'), notes=document.getElementById('mediaNotes');
+ if(!games.length){leader.innerHTML='<div class="media-lead-content"><p class="media-overline">WEEKLY REPORT</p><h2 id="mediaLeadTitle">Awaiting verified results</h2><p>The next report will appear when a complete week is published.</p><a class="media-primary" href="#matchups">Browse matchups →</a></div>';notes.innerHTML='<p class="home-pending">No completed games available.</p>';bindRecaps();return;}
+ const r=weekRecapStats(week);
+ const topGame=games.find(g=>[g.a,g.b].some(t=>managerForId(t.id)===r.high.title&&cleanScore(t.score)===r.high.value));
+ const topSide=topGame&&[topGame.a,topGame.b].find(t=>managerForId(t.id)===r.high.title&&cleanScore(t.score)===r.high.value);
+ const feature=latest?.week===week?latest:null;
+ const title=feature?.title||`${r.high.title} leads Week ${week} scoring`;
+ const description=feature?.paragraphs?.[0]||`${r.high.title} posted ${r.high.value} points. See all published results and standout performances from Week ${week}.`;
+ const closeGame=[...games].sort((a,b)=>Math.abs(a.a.score-a.b.score)-Math.abs(b.a.score-b.b.score))[0];
+ const closeArchive=gameArchive.find(x=>x.year===seasonData.season&&x.week===week&&x.a.id===closeGame.a.id&&x.b.id===closeGame.b.id);
+ const closeHref=`#matchups?week=${week}${closeArchive?'&game='+encodeURIComponent(gameKey(closeArchive)):''}`;
+ leader.innerHTML=`<div class="media-lead-content"><p class="media-overline">WEEK ${week} REPORT <span>·</span> ${escapeHTML(feature?.publishedAt||seasonData.updatedAt)}</p><h2 id="mediaLeadTitle">${escapeHTML(title)}</h2><p class="media-lede">${escapeHTML(description)}</p><div class="media-lead-actions"><a class="media-primary" href="#matchups?week=${week}">${feature?'Read the report':'View week results'} <span aria-hidden="true">→</span></a><button id="mediaCopyDigest" class="media-secondary" type="button">Copy recap</button></div></div><div class="media-lead-graphic" aria-label="Highest team score: ${escapeHTML(r.high.title)}, ${escapeHTML(r.high.value)} points"><span class="media-graphic-label">W${week} / SCORING LEADER</span><span class="media-feature-id" aria-hidden="true">${escapeHTML(r.high.title.slice(0,2).toUpperCase())}</span><span class="media-feature-score">${escapeHTML(r.high.value)}</span><span class="media-feature-name">${escapeHTML(r.high.title)}</span><span class="media-feature-team">${escapeHTML(topSide?.team||r.high.meta)}</span></div>`;
+ const stories=[
+  ['Closest finish',r.close.title,r.close.value+' pts',r.close.meta,closeHref],
+  ['Top starter',r.mvp.title,r.mvp.value+' pts',r.mvp.meta,`#matchups?week=${week}`],
+  ['Largest margin',r.blowout.title,r.blowout.value+' pts',r.blowout.meta,`#matchups?week=${week}`],
+ ];
+ notes.innerHTML=stories.map(([label,headline,value,meta,href])=>`<a class="media-note" href="${escapeHTML(href)}"><span class="media-note-body"><span class="media-note-label">${escapeHTML(label)}</span><strong>${escapeHTML(headline)}</strong><small>${escapeHTML(meta)}</small></span><span class="media-note-stat">${escapeHTML(value)}<span aria-hidden="true">↗</span></span></a>`).join('');
+ document.getElementById('mediaCopyDigest').onclick=async()=>{const text=[`THE LEAGUE · ${seasonData.season} WEEK ${week}`,title,...(feature?.paragraphs?.length?feature.paragraphs:[description,...stories.map(([label,headline,value])=>`${label}: ${headline} · ${value}`)]),`${location.href.split('#')[0]}#matchups?week=${week}`].join('\n\n');try{await navigator.clipboard.writeText(text);showToast('Weekly recap copied');}catch{const area=document.createElement('textarea');area.className='media-copy-fallback';area.setAttribute('aria-label','Weekly recap text');area.value=text;document.getElementById('mediaLead').querySelector('.media-copy-fallback')?.remove();leader.append(area);area.focus();area.select();showToast('Recap selected for copying');}};
+ bindRecaps();
+}
 function recapArchiveHTML(year){const rows=(recapData.recaps||[]).filter(r=>r.season===year).sort((a,b)=>b.week-a.week);return `<section class="profile-section"><h3>Weekly recaps</h3>${rows.length?rows.map(r=>`<details class="recap-archive"><summary>Week ${escapeHTML(r.week)} · ${escapeHTML(r.title)}<span>${escapeHTML(r.publishedAt)}</span></summary>${recapHTML(r)}</details>`).join(''):'<p class="history">No weekly columns have been archived for this season yet.</p>'}</section>`;}
 
 document.getElementById('teamSearch').addEventListener('input',e=>renderManagers(e.target.value));

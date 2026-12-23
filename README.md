@@ -1,4 +1,8 @@
-# THE League Record Book
+# THE League Media · Record Book
+
+Media edition: weekly editorial lead, verified scores with direct matchup links, shareable recaps, prominent snapshot freshness and standings. The historical archive, Huddle tools and data models are preserved. The single-league site remains the pilot for a future configurable multi-league product.
+
+The current ESPN importer validates completed regular-season games only. Missing or incomplete playoff schedules remain pending rather than being presented as current games.
 
 V7: season yearbooks, connected playoff brackets, manager head-to-head and rivalry views, normalized position profiles, and archived Tuesday columns.
 

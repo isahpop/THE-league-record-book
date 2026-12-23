@@ -87,3 +87,38 @@ test('homepage hydrates scores, league snapshot and standings chart (no hanging 
  assert.match(a.node('standingsTrend').innerHTML,/data-st-team/);
  assert.doesNotMatch(a.node('standingsTrend').innerHTML,/Reconstructing weekly standings/);
 });
+
+test('missing playoff-week schedule preserves the archive and renders a pending preview',async()=>{
+ const preview=require('../assets/preview.js');
+ const matchup={hidden:true,innerHTML:''};
+ const previous={document:global.document,window:global.window,fetch:global.fetch};
+ global.document={getElementById:id=>id==='matchupWeekPreview'?matchup:null};
+ global.window={LeagueStats:require('../assets/stats.js')};
+ const data=load();data['season-2026.json'].upcomingMatchups=[];
+ global.fetch=async url=>({ok:true,json:async()=>data[url.split('/').pop()]});
+ try{await preview.mount();assert.equal(matchup.hidden,true);assert.match(matchup.innerHTML,/Matchup Preview unavailable/);assert.doesNotMatch(matchup.innerHTML,/wp-card/)}
+ finally{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete global[k];else global[k]=v}}
+});
+test('media homepage derives the lead, three weekly storylines and individual score links from the published snapshot',async()=>{
+ const a=await app();const data=load()['season-2026.json'];
+ assert.match(a.node('mediaLead').innerHTML,new RegExp('WEEK '+data.completedWeek+' REPORT'));
+ assert.match(a.node('mediaLead').innerHTML,/mediaCopyDigest/);
+ assert.match(a.node('mediaNotes').innerHTML,/Closest finish/);
+ assert.match(a.node('mediaNotes').innerHTML,/Top starter/);
+ assert.match(a.node('mediaNotes').innerHTML,/Largest margin/);
+ const href=a.node('homeLatestGames').innerHTML.match(/href="([^"]+&amp;game=[^"]+)"/)?.[1];
+ assert.ok(href,'Latest scoreboard should deep-link to an archived matchup');
+ const routed=await app(href.replaceAll('&amp;','&'));
+ assert.match(routed.node('matchupModal').innerHTML,/Scoring breakdown/);
+});
+test('matchup navigation opens the latest verified results and preserves explicit schedule links',async()=>{
+ const current=load()['season-2026.json'].completedWeek;
+ const a=await app('#matchups');assert.match(a.node('weekRecap').innerHTML,new RegExp('Week '+current+' at a glance'));
+ a.api.renderMatchups('upcoming');assert.equal(a.location.hash,'#matchups?week=upcoming');
+ const b=await app(a.location.hash);assert.equal(b.node('matchupWeekPreview').hidden,false);
+});
+test('media homepage displays the last published week and a dated archive notice',async()=>{
+ const data=load();data['season-2026.json'].updatedAt='2020-01-02';
+ const a=await app('',data);assert.equal(a.node('mediaFreshness').hidden,false);
+ assert.match(a.node('mediaFreshness').textContent,/2020-01-02/);
+});
