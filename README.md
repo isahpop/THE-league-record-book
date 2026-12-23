@@ -1,8 +1,12 @@
 # THE League Media · Record Book
 
-Media edition: weekly editorial lead, verified scores with direct matchup links, shareable recaps, prominent snapshot freshness and standings. The historical archive, Huddle tools and data models are preserved. The single-league site remains the pilot for a future configurable multi-league product.
+Classic edition: four primary destinations (Home, History & Records, Managers, Seasons), Augusta-inspired green/gold/eggshell styling, verified full standings, and one readable weekly column. The original matchup and Huddle routes remain available for old links; they are no longer primary navigation.
 
-The current ESPN importer validates completed regular-season games only. Missing or incomplete playoff schedules remain pending rather than being presented as current games.
+The standings preserve published official order. Points against and all-play W–L–T are calculated from every completed game and withheld if scores and official records/PF do not reconcile.
+
+Editorial: `data/editorial.json` accepts a dated, snapshot-scoped regular-season issue (`season`, `throughWeek`, `snapshotKey`, `recap`, `preview`, `playoffs`). Derive `snapshotKey` using `LeagueClassic.snapshotKey(season)` so a correction to scores or standings invalidates old prose. A deterministic weekly column is generated when no matching authored issue exists. `postseasonIssues` can hold manually verified playoff coverage (`season`, `throughWeek`, `publishedAt`, `source`, `recap`, optional `preview` and `playoffs`), shown separately from regular-season standings; never add speculative results.
+
+The current ESPN importer validates completed regular-season games only. Missing or incomplete playoff schedules remain pending rather than being presented as verified current games.
 
 V7: season yearbooks, connected playoff brackets, manager head-to-head and rivalry views, normalized position profiles, and archived Tuesday columns.
 

@@ -4,12 +4,12 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8');
-const load=()=>Object.fromEntries(['managers','records','history','season-2026','awards','recaps'].map(n=>[n+'.json',JSON.parse(fs.readFileSync(path.join(__dirname,'../data',n+'.json'),'utf8'))]));
+const load=()=>Object.fromEntries(['managers','records','history','season-2026','awards','recaps','editorial'].map(n=>[n+'.json',JSON.parse(fs.readFileSync(path.join(__dirname,'../data',n+'.json'),'utf8'))]));
 async function app(hash='',data=load()){
  const nodes=new Map(),listeners={};
  const node=key=>{if(!nodes.has(key))nodes.set(key,{innerHTML:'',classList:{add(){},remove(){},toggle(){}},style:{},setAttribute(){},addEventListener(){},querySelectorAll(){return []},querySelector:node});return nodes.get(key)};
  const location={hash};
- const context={document:{getElementById:node,querySelector:node,querySelectorAll:()=>[],addEventListener(){},body:{style:{}}},window:{scrollTo(){},addEventListener:(name,fn)=>listeners[name]=fn},location,history:{pushState:(_,__,url)=>location.hash=url,replaceState:(_,__,url)=>location.hash=url},URLSearchParams,setTimeout,console:{warn(){},error(e){throw e}},LeagueStats:require('../assets/stats.js'),LeagueHuddle:require('../assets/huddle.js'),fetch:async url=>({ok:true,json:async()=>structuredClone(data[url.split('/').pop()])})};
+ const context={document:{getElementById:node,querySelector:node,querySelectorAll:()=>[],addEventListener(){},body:{style:{}}},window:{scrollTo(){},addEventListener:(name,fn)=>listeners[name]=fn},location,history:{pushState:(_,__,url)=>location.hash=url,replaceState:(_,__,url)=>location.hash=url},URLSearchParams,setTimeout,console:{warn(){},error(e){throw e}},LeagueStats:require('../assets/stats.js'),LeagueClassic:require('../assets/classic.js'),LeagueHuddle:require('../assets/huddle.js'),fetch:async url=>({ok:true,json:async()=>structuredClone(data[url.split('/').pop()])})};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/huddle-ui.js'),'utf8'),context);
  // Evaluate chart in the browser-like VM: CommonJS loading binds to Node's global document.
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/standings-chart.js'),'utf8'),context);
@@ -76,18 +76,15 @@ test('Huddle links restore week and manager, with safe invalid-filter fallbacks'
  assert.match(b.node('huddleContent').innerHTML,/Through W2/);
 });
 
-test('homepage hydrates scores, league snapshot and standings chart (no hanging placeholders)',async()=>{
- const a=await app();
- assert.match(a.node('homeLatestGames').innerHTML,/home-game/);
- assert.doesNotMatch(a.node('homeLatestGames').innerHTML,/Loading the latest games/);
- assert.match(a.node('homeTicker').innerHTML,/FIRST PLACE/);
- assert.match(a.node('homeTicker').innerHTML,/LEAGUE AVERAGE/);
- assert.match(a.node('standings2026').innerHTML,/name-main/);
- assert.match(a.node('standingsTrend').innerHTML,/st-svg/);
- assert.match(a.node('standingsTrend').innerHTML,/data-st-team/);
- assert.doesNotMatch(a.node('standingsTrend').innerHTML,/Reconstructing weekly standings/);
+test('homepage renders the complete standings and weekly column rather than dashboard fragments',async()=>{
+ const a=await app();const data=load()['season-2026.json'];
+ const standings=a.node('standings2026').innerHTML;
+ assert.equal((standings.match(/<tr>/g)||[]).length,data.currentStandings.length);
+ assert.match(standings,/name-main/);
+ assert.match(a.node('homeColumn').innerHTML,new RegExp('WEEK '+data.completedWeek+' RECAP'));
+ assert.match(a.node('standingsNote').textContent,/All-play/);
+ assert.match(a.node('champions').innerHTML,/League Champions|Champion/);
 });
-
 test('missing playoff-week schedule preserves the archive and renders a pending preview',async()=>{
  const preview=require('../assets/preview.js');
  const matchup={hidden:true,innerHTML:''};
@@ -99,17 +96,16 @@ test('missing playoff-week schedule preserves the archive and renders a pending 
  try{await preview.mount();assert.equal(matchup.hidden,true);assert.match(matchup.innerHTML,/Matchup Preview unavailable/);assert.doesNotMatch(matchup.innerHTML,/wp-card/)}
  finally{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete global[k];else global[k]=v}}
 });
-test('media homepage derives the lead, three weekly storylines and individual score links from the published snapshot',async()=>{
+test('weekly column uses the curated issue and retains a link to the verified matchups',async()=>{
  const a=await app();const data=load()['season-2026.json'];
- assert.match(a.node('mediaLead').innerHTML,new RegExp('WEEK '+data.completedWeek+' REPORT'));
- assert.match(a.node('mediaLead').innerHTML,/mediaCopyDigest/);
- assert.match(a.node('mediaNotes').innerHTML,/Closest finish/);
- assert.match(a.node('mediaNotes').innerHTML,/Top starter/);
- assert.match(a.node('mediaNotes').innerHTML,/Largest margin/);
- const href=a.node('homeLatestGames').innerHTML.match(/href="([^"]+&amp;game=[^"]+)"/)?.[1];
- assert.ok(href,'Latest scoreboard should deep-link to an archived matchup');
- const routed=await app(href.replaceAll('&amp;','&'));
- assert.match(routed.node('matchupModal').innerHTML,/Scoring breakdown/);
+ const html=a.node('homeColumn').innerHTML;
+ assert.match(html,new RegExp('WEEK '+data.completedWeek+' RECAP'));
+ assert.match(html,/classic-column/);
+ assert.ok(a.node('copyWeekly').onclick);
+ const href=html.match(/href="(#matchups\?week=\d+)"/)?.[1];
+ assert.ok(href,'column links to published scores');
+ const routed=await app(href);
+ assert.match(routed.node('weekRecap').innerHTML,/Week \d+ at a glance/);
 });
 test('matchup navigation opens the latest verified results and preserves explicit schedule links',async()=>{
  const current=load()['season-2026.json'].completedWeek;
